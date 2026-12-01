@@ -309,10 +309,8 @@ struct IoTest {
 #[serde(deny_unknown_fields)]
 enum OutputMatcher {
     Len(usize),
-    // The () at the end are here to workaround a compiler bug. See:
-    // https://github.com/rust-lang/rust/issues/89940#issuecomment-1282321806
-    And(Cow<'static, [OutputMatcher]>, #[serde(default)] ()),
-    Or(Cow<'static, [OutputMatcher]>, #[serde(default)] ()),
+    And(Cow<'static, [OutputMatcher]>),
+    Or(Cow<'static, [OutputMatcher]>),
     /// HEX data
     Data(Cow<'static, str>),
     Bytes(Cow<'static, [u8]>),
@@ -343,8 +341,8 @@ impl OutputMatcher {
                 data == &**expected
             }
             Self::Len(len) => data.len() == *len,
-            Self::And(matchers, _) => matchers.iter().filter(|m| !m.validate(data)).count() == 0,
-            Self::Or(matchers, _) => matchers.iter().filter(|m| m.validate(data)).count() != 0,
+            Self::And(matchers) => matchers.iter().filter(|m| !m.validate(data)).count() == 0,
+            Self::Or(matchers) => matchers.iter().filter(|m| m.validate(data)).count() != 0,
         }
     }
 }
