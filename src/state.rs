@@ -1320,7 +1320,7 @@ impl UserVerifiedInner {
             return;
         };
 
-        if let Some(k) = cache.aes {
+        if let Some(k) = cache.aes.take() {
             syscall!(client.delete(k));
         }
     }
