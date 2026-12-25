@@ -7,6 +7,8 @@ SPDX-License-Identifier: CC0-1.0
 
 ## Unreleased
 
+- Fix the ID of a deleted AES key being reused after the key is replaced
+
 ## [v1.11.0][] (2026-09-17)
 
 [v1.11.0]: https://github.com/Nitrokey/opcard-rs/releases/tag/v1.11.0

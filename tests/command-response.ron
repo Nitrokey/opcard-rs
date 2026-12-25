@@ -127,6 +127,31 @@
         ]
     ),
     IoTest(
+        name: "Replace AES key",
+        cmd_resp: [
+            Verify(pin: Pw3),
+            Verify(pin: Pw82),
+            ImportKey(
+                private_key: "FFEEDDCCBBAA00998877665544332211FFEEDDCCBBAA00998877665544332211",
+                key_kind: Aes,
+            ),
+            Decrypt(
+                key_kind: Aes,
+                input: "d9d2ca17e160427aee649db6912dbfad",
+                output: "00112233445566778899AABBCCDDEEFF"
+            ),
+            ImportKey(
+                private_key: "00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF",
+                key_kind: Aes,
+            ),
+            Decrypt(
+                key_kind: Aes,
+                input: "85150586884e6c04eabcd7a830cb5c26",
+                output: "00112233445566778899AABBCCDDEEFF"
+            )
+        ]
+    ),
+    IoTest(
         name: "X25519 import",
         cmd_resp: [
             Verify(pin: Pw3),
